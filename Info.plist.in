@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.dhileep.homesignal</string>
+<key>CFBundleName</key><string>HomeSignal</string>
+<key>CFBundleDisplayName</key><string>HomeSignal</string>
+<key>CFBundleExecutable</key><string>HomeSignal</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>__BUILD__</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSLocalNetworkUsageDescription</key><string>HomeSignal probes this Mac's local network gateway and selected hosts to record connection quality.</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>ITSAppUsesNonExemptEncryption</key><false/>
+</dict></plist>

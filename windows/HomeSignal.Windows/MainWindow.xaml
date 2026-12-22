@@ -1,0 +1,34 @@
+<Window
+    x:Class="HomeSignal.Windows.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+    Title="HomeSignal">
+    <controls:NavigationView
+        x:Name="NavView"
+        IsSettingsVisible="True"
+        IsBackButtonVisible="Collapsed"
+        PaneDisplayMode="LeftCompact"
+        SelectionChanged="OnNavigationChanged">
+        <controls:NavigationView.MenuItems>
+            <controls:NavigationViewItem Content="Dashboard" Tag="Dashboard">
+                <controls:NavigationViewItem.Icon><SymbolIcon Symbol="Home" /></controls:NavigationViewItem.Icon>
+            </controls:NavigationViewItem>
+            <controls:NavigationViewItem Content="Probe History" Tag="History">
+                <controls:NavigationViewItem.Icon><SymbolIcon Symbol="Clock" /></controls:NavigationViewItem.Icon>
+            </controls:NavigationViewItem>
+            <controls:NavigationViewItem Content="Devices" Tag="Devices">
+                <controls:NavigationViewItem.Icon><SymbolIcon Symbol="World" /></controls:NavigationViewItem.Icon>
+            </controls:NavigationViewItem>
+        </controls:NavigationView.MenuItems>
+        <controls:NavigationView.Content>
+            <Frame x:Name="RootFrame" />
+        </controls:NavigationView.Content>
+        <controls:NavigationView.PaneFooter>
+            <StackPanel Orientation="Horizontal" Spacing="8" Padding="14,10">
+                <Ellipse x:Name="ProbeLamp" Width="8" Height="8" Fill="{ThemeResource SystemFillColorNeutralBrush}" />
+                <TextBlock x:Name="ProbeStatus" Text="Starting monitor" VerticalAlignment="Center" />
+            </StackPanel>
+        </controls:NavigationView.PaneFooter>
+    </controls:NavigationView>
+</Window>

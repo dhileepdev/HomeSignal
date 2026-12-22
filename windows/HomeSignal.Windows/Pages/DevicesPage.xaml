@@ -1,0 +1,27 @@
+<Page
+    x:Class="HomeSignal.Windows.DevicesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="24" RowSpacing="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <Grid Grid.Row="0" ColumnSpacing="16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <StackPanel Spacing="4"><TextBlock Text="Devices" Style="{ThemeResource TitleTextBlockStyle}" /><TextBlock Text="Targets this PC probes on the network" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /></StackPanel>
+            <Button Grid.Column="1" x:Name="AddButton" Content="Add Target" Click="OnAddTarget" />
+        </Grid>
+        <ListView x:Name="TargetsList" Grid.Row="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="8" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" /><TextBlock Text="{Binding Host}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /></StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding Status}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding Latency}" VerticalAlignment="Center" />
+                        <Button Grid.Column="3" Content="Remove" Tag="{Binding Id}" Click="OnRemoveTarget" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <TextBlock Grid.Row="2" Text="One ICMP probe per target every 10 seconds. HomeSignal does not log in to or change your router." TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </Grid>
+</Page>

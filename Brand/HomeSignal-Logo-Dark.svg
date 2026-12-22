@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 440" role="img" aria-labelledby="title desc">
+  <title id="title">HomeSignal</title>
+  <desc id="desc">HomeSignal home network monitoring app logo for dark backgrounds.</desc>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2149D8"/><stop offset="1" stop-color="#102781"/></linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#1AD8E5"/><stop offset="1" stop-color="#6BF0E8"/></linearGradient>
+  </defs>
+  <g transform="translate(24 24) scale(.383)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="48" y="48" width="928" height="928" rx="236" fill="url(#tile)" stroke="none"/>
+    <path d="M512 512V292M512 512 328 650M512 512l184 138" stroke="#fff" stroke-width="36" opacity=".72"/>
+    <path d="M382 404c28-31 70-51 116-51M642 404c-28-31-70-51-116-51M420 444c21-20 51-33 82-33s61 13 82 33" stroke="url(#pulse)" stroke-width="22"/>
+    <g fill="#fff" stroke="none"><circle cx="512" cy="512" r="104"/><circle cx="512" cy="278" r="66"/><circle cx="310" cy="664" r="66"/><circle cx="714" cy="664" r="66"/></g>
+    <circle cx="512" cy="512" r="38" fill="#2149D8" stroke="none"/>
+  </g>
+  <text x="430" y="284" font-family="Avenir Next, SF Pro Display, Segoe UI, sans-serif" font-size="172" font-weight="700" letter-spacing="-7">
+    <tspan fill="#FFFFFF">Home</tspan><tspan fill="#57DDE7">Signal</tspan>
+  </text>
+</svg>

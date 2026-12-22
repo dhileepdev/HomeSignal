@@ -1,0 +1,52 @@
+<Page
+    x:Class="HomeSignal.Windows.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer>
+        <StackPanel Spacing="20" Padding="24">
+            <Grid ColumnSpacing="20">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Network health" Style="{ThemeResource TitleTextBlockStyle}" />
+                    <TextBlock Text="Measured directly from this PC" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Probe Now" Click="OnProbeNow" />
+            </Grid>
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition /><ColumnDefinition /></Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="8"><TextBlock Text="WAN reachability" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><TextBlock x:Name="HealthValue" Text="Collecting" Style="{ThemeResource SubtitleTextBlockStyle}" /></StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="8"><TextBlock Text="Cloudflare latency" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><TextBlock x:Name="LatencyValue" Text="—" Style="{ThemeResource SubtitleTextBlockStyle}" /></StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                    <StackPanel Spacing="8"><TextBlock Text="Last probe" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><TextBlock x:Name="LastProbeValue" Text="Waiting" Style="{ThemeResource SubtitleTextBlockStyle}" /></StackPanel>
+                </Border>
+            </Grid>
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="16">
+                <StackPanel Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="Latency history" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="This PC · last 2 hours" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Canvas x:Name="LatencyPlot" Height="190" SizeChanged="OnPlotSizeChanged" />
+                    <TextBlock Text="A failed probe means this target did not answer. A missing interval means the app was closed or this PC was asleep." TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                </StackPanel>
+            </Border>
+            <TextBlock Text="Monitored targets" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <ListView x:Name="TargetsList" IsItemClickEnabled="False">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="8" ColumnSpacing="16">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <StackPanel Spacing="3"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" /><TextBlock Text="{Binding Host}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /></StackPanel>
+                            <TextBlock Grid.Column="1" Text="{Binding Status}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="2" Text="{Binding Latency}" VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
